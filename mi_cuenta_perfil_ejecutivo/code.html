@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;family=Hanken+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .profile-card {
+            grid-column: span 12;
+        }
+        @media (min-width: 1024px) {
+            .profile-card { grid-column: span 8; }
+            .status-card { grid-column: span 4; }
+            .history-card { grid-column: span 7; }
+            .events-card { grid-column: span 5; }
+            .billing-card { grid-column: span 12; }
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#e1ecff",
+                    "secondary-fixed": "#d3e4fd",
+                    "tertiary": "#704b00",
+                    "on-primary-fixed": "#001d36",
+                    "on-tertiary-container": "#ffe8cb",
+                    "surface-tint": "#0261a4",
+                    "tertiary-fixed-dim": "#ffba44",
+                    "on-tertiary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#d3e4fd",
+                    "executive-blue": "#1F6DB1",
+                    "background": "#f8f9fa",
+                    "surface-container": "#edeeef",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed": "#0b1c2e",
+                    "on-primary-fixed-variant": "#00497e",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#281800",
+                    "secondary-fixed-dim": "#b7c8e0",
+                    "surface-card-dark": "#162B40",
+                    "inverse-surface": "#2e3132",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-secondary-fixed-variant": "#38485c",
+                    "on-error": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "error-container": "#ffdad6",
+                    "primary-container": "#1f6db1",
+                    "on-surface": "#191c1d",
+                    "primary-fixed-dim": "#9fcaff",
+                    "inverse-primary": "#9fcaff",
+                    "tertiary-fixed": "#ffddaf",
+                    "surface": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "outline": "#717782",
+                    "on-surface-variant": "#414750",
+                    "on-background": "#191c1d",
+                    "accent-amber": "#F0A500",
+                    "outline-variant": "#c1c7d2",
+                    "on-tertiary-fixed-variant": "#614000",
+                    "on-error-container": "#93000a",
+                    "editorial-ink": "#0D1E30",
+                    "surface-border": "#E2E8F0",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#56667b",
+                    "error": "#ba1a1a",
+                    "surface-dim": "#d9dadb",
+                    "secondary": "#506074",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed": "#d2e4ff",
+                    "primary": "#005490",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-bg-dark": "#0D1E30",
+                    "tertiary-container": "#8f6100"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "section-gap": "80px",
+                    "component-gap": "16px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Source Serif 4"],
+                    "label-md": ["Hanken Grotesk"],
+                    "nav-link": ["Hanken Grotesk"],
+                    "headline-md": ["Source Serif 4"],
+                    "headline-lg": ["Source Serif 4"],
+                    "display-lg": ["Source Serif 4"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "nav-link": ["15px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] py-8 z-50 bg-surface border-r border-surface-border">
+<div class="px-8 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">Comunidad Ejecutiva</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../home_portada_editorial/code.html">
+<span class="material-symbols-outlined">home</span>
+<span class="font-nav-link text-nav-link">Home</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../art_culo_anal_tico_premium/code.html">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-nav-link text-nav-link">Economía</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../panel_de_administraci_n_editorial/code.html">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="font-nav-link text-nav-link">Noticias</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../directorio_ejecutivo/code.html">
+<span class="material-symbols-outlined">group</span>
+<span class="font-nav-link text-nav-link">Directorio CEO</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../agenda_de_eventos_ejecutivos/code.html">
+<span class="material-symbols-outlined">event</span>
+<span class="font-nav-link text-nav-link">Agenda</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../estudios_y_reportes_premium/code.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-nav-link text-nav-link">Estudios</span>
+</a>
+<a class="flex items-center gap-component-gap bg-secondary-container text-executive-blue border-l-4 border-executive-blue px-8 py-3" href="../mi_cuenta_perfil_ejecutivo/code.html">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-nav-link text-nav-link">Mi Cuenta</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[280px] min-h-screen p-gutter md:p-margin-desktop bg-background">
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-16 bg-surface dark:bg-editorial-ink border-b border-surface-border dark:border-on-surface-variant -mx-gutter md:-mx-margin-desktop mb-section-gap">
+<div class="flex items-center gap-6">
+<button class="lg:hidden text-editorial-ink dark:text-surface-bright">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden md:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined">search</span>
+<input class="bg-surface-container-low border-none h-10 pl-10 pr-4 w-64 text-label-md rounded focus:ring-1 focus:ring-executive-blue" placeholder="Buscar perfil, actividad..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-surface-border ml-2">
+<img alt="Foto de perfil del ejecutivo" data-alt="A high-end professional headshot of a senior executive male in a tailored navy blue suit against a soft, defocused corporate office background. The lighting is sophisticated and directional, highlighting a confident and experienced facial expression. The overall aesthetic is clean, minimalist, and authoritative, perfectly aligning with a premium light-mode UI design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAO96eZVNJPV35uKUjaGeOiEvFGmQJAMi45JEY0WSHQstCyJTtTQsrU1CQ796WVQOSXjGD6r8BruE__0xciccLhAe_hctUG2rfiQU67uwUp_m6L6fdTNzK7-rQolYNcAtoXJszJVWDT3hdffKhyi52QKkqQtyTC7Xs8UHSmn5Lk72aqhUdZ3819Y3Q1VDzqv9_1DwykPhLrawlh0MBFq5Qf2VzqToYft3j3rPq-ailxArbQkxX-e-hvsHNlbBOiyjW4eXst1X2gF_g"/>
+</div>
+</div>
+</header>
+<div class="max-w-container-max mx-auto">
+<!-- Welcome Header -->
+<header class="mb-section-gap">
+<span class="font-label-md text-label-md text-executive-blue uppercase">Panel Personal</span>
+<h1 class="font-headline-lg text-headline-lg text-editorial-ink mt-2">Bienvenido de nuevo, Sr. Valenzuela</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2">Gestione su perfil, membresía y conexiones exclusivas.</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="bento-grid">
+<!-- Profile Summary -->
+<section class="profile-card bg-surface-container-lowest border border-surface-border p-8 rounded-lg flex flex-col md:flex-row gap-8 items-center">
+<div class="w-32 h-32 rounded-full overflow-hidden border-4 border-surface-container shadow-sm">
+<img alt="Foto de perfil" data-alt="A detailed, close-up portrait of a professional male executive in his 50s. He is wearing a charcoal grey bespoke suit with a crisp white shirt. The lighting is professional studio quality with soft shadows, conveying a sense of authority and wisdom. The background is a minimalist, light-toned corporate architectural detail with subtle glass and metal textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARwmbf_HweQwXOjCql7LLyK0vFUx75fTkNOBoXKhDbqOKoOvf_CF0tLBOzqb2HCR48NaS_UWIwjW2mxaTkw8Hfj2UpmG4EVSIH2sVoJvheF0AFu9RtJlNTybCK82hdSp7felOVreppRW3SWcrxI36HfxlBiJJDsFUAGG0ruEZe-yPS1m9cKytR5W4mN-m2xBTR1_B3YD8x17kvU7G2Es6P5hr8QLUgqnWVlG4Amp8k4l1deKBmn_W-C3e8hNAlsF4DZfMwVSeLrx4"/>
+</div>
+<div class="flex-grow text-center md:text-left">
+<h2 class="font-headline-md text-headline-md text-editorial-ink">Eduardo Valenzuela</h2>
+<p class="font-body-md text-body-md text-on-surface-variant font-semibold">Chief Executive Officer</p>
+<p class="font-body-md text-body-md text-outline">Inversiones Globales S.A.</p>
+<div class="mt-4 flex flex-wrap justify-center md:justify-start gap-4">
+<button class="bg-executive-blue text-white font-label-md text-label-md px-6 py-2 rounded-lg hover:opacity-90 transition-opacity">Editar Perfil</button>
+<button class="border border-executive-blue text-executive-blue font-label-md text-label-md px-6 py-2 rounded-lg hover:bg-surface-container transition-all">Ver Perfil Público</button>
+</div>
+</div>
+</section>
+<!-- Membership Status -->
+<section class="status-card bg-editorial-ink text-surface p-8 rounded-lg flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<span class="font-label-md text-label-md text-accent-amber uppercase tracking-widest">Membresía Activa</span>
+<h2 class="font-headline-md text-headline-md mt-2">Executive Premium</h2>
+<p class="font-body-md text-body-md text-outline-variant mt-4">Válida hasta: 15 Dic, 2024</p>
+</div>
+<div class="mt-8 relative z-10">
+<div class="w-full bg-white/10 h-1.5 rounded-full mb-2">
+<div class="bg-accent-amber h-full w-3/4 rounded-full"></div>
+</div>
+<p class="font-label-md text-label-md text-outline-variant">9 meses transcurridos de su ciclo anual</p>
+</div>
+<!-- Aesthetic graphic element -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-executive-blue opacity-10 rounded-full blur-3xl"></div>
+</section>
+<!-- Saved Content / Recent Activity -->
+<section class="history-card bg-surface-container-low border border-surface-border rounded-lg overflow-hidden flex flex-col">
+<div class="p-6 border-b border-surface-border flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-editorial-ink">Contenido Reciente</h3>
+<a class="text-executive-blue font-label-md text-label-md hover:underline" href="#">Ver Historial</a>
+</div>
+<div class="p-6 space-y-component-gap">
+<article class="group flex gap-4 items-start cursor-pointer">
+<div class="w-24 h-16 rounded overflow-hidden flex-shrink-0">
+<img alt="Gráfico bursátil" data-alt="A clean, minimalist high-contrast photograph of a financial dashboard showing stock market trends. The screen displays elegant thin-line graphs in shades of blue and gold against a dark, sophisticated interface. The room is dimly lit, reflecting the professional focus of a financial analyst's workspace. The overall aesthetic is sober, precise, and editorial." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqUPW80hLoEviEH1h4BFcWkYJmoUr1Wv4F1vy8dX2ZGr6ZfeixLJEsUS8dKnSyTef-AvCC5njN1XeFaAwtyjsPeVs0VsLPz3GO8cTqIrexe6uRuHrplz_cJcWwPF5EUfH0StqPMua1Cps6H6MesTtKdiFJmwZEc5J7-ek_QCy21q8y4gDw9bRyqo-LAIbVMKNqWuHrrh-cmkQJktCiayWIz2v-65a0o2d3TeMYbd5S5EioXEe3dRVQiGuCAZDJ87VtKbsJBjCU8iE"/>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold group-hover:text-executive-blue transition-colors">Perspectivas de Inversión 2024: El Auge de los Mercados Emergentes</h4>
+<p class="font-label-md text-label-md text-outline mt-1">Leído hace 2 horas • 8 min de lectura</p>
+</div>
+</article>
+<article class="group flex gap-4 items-start cursor-pointer">
+<div class="w-24 h-16 rounded overflow-hidden flex-shrink-0">
+<img alt="Edificio corporativo" data-alt="A sharp, architectural photograph of a modern corporate skyscraper's glass facade reflecting a clear blue sky. The image emphasizes clean lines, geometric patterns, and industrial precision. The lighting is high-noon, bright and clear, symbolizing corporate transparency and architectural authority. The color palette is dominated by cool blues and pristine silver tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWpRrHq7BGNhinU_e7-SHeaRnfDrZxURMpmUHA795lhX1QoA8Kdp1nQyWqUjKbS2jbk5v_YUTK-yxcjRBiufmPwPJSC8xpRo7-hocF0eUwHfA8DHUb3Wrui0g-DJHEe6mwNGyMisfOTz9drHlU2DQZmXojrBkDrYQYv8vGwbducqfOxLxzGJA6QdHut2QLMpmWyzF8PbGy0PynHdmu_gDVYqNTFOFVg4ZGgvI4N06MuTGFg62oIClyLnOvUqxjCg3CQhdxVAna0V8"/>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold group-hover:text-executive-blue transition-colors">Estrategias de Sostenibilidad en la Gran Empresa Latinoamericana</h4>
+<p class="font-label-md text-label-md text-outline mt-1">Guardado el 12 Oct • 12 min de lectura</p>
+</div>
+</article>
+<article class="group flex gap-4 items-start cursor-pointer">
+<div class="w-24 h-16 rounded overflow-hidden flex-shrink-0">
+<img alt="Reunión ejecutiva" data-alt="A candid, high-end photograph of a professional board meeting in a sun-drenched, minimalist glass-walled conference room. Diverse executives are engaged in a serious discussion around a polished mahogany table. The atmosphere is quiet, elite, and focused on strategic decision-making. The color palette is composed of soft whites, warm wood tones, and executive blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWVeFNqtcPJxV6Ntso34kZ61pbZj6aSTKaJcxRQuR2VABB-mxtYlpobW-zPF7nICO5qZ_ESknaOTt29O3FZNtGW27hirw8n2iDzKGRxz1x8Btk92ZowR9mgoXGjlejj8td9Z59QS682fztD4pOaCVatbhSF-89NAVbKLs34mmWxX1OUV92t4PxSOATGe_WdS1Z0quZtLh91CW6x2RTO7ZRSZjzlCoHDjPIcOX48RVRow5FPxpW9FoLgI9iIvmrDMChSDRbPXhlNe4"/>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-bold group-hover:text-executive-blue transition-colors">El Nuevo Rol del CEO: Entre la Tecnología y la Humanidad</h4>
+<p class="font-label-md text-label-md text-outline mt-1">Leído hace 1 día • 5 min de lectura</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Upcoming Events -->
+<section class="events-card bg-surface-container-low border border-surface-border rounded-lg overflow-hidden">
+<div class="p-6 border-b border-surface-border bg-surface-container-lowest">
+<h3 class="font-headline-md text-headline-md text-editorial-ink">Próximos Eventos</h3>
+</div>
+<div class="divide-y divide-surface-border">
+<div class="p-6 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<span class="bg-accent-amber/10 text-tertiary font-label-md text-label-md px-2 py-1 rounded">Limitado</span>
+<span class="font-label-md text-label-md text-outline">24 Oct, 2023</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold mt-2 group-hover:text-executive-blue transition-colors">Cumbre Anual de Liderazgo Ejecutivo</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Hotel Ritz-Carlton, Santiago
+                            </p>
+</div>
+<div class="p-6 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<span class="bg-executive-blue/10 text-executive-blue font-label-md text-label-md px-2 py-1 rounded">Confirmado</span>
+<span class="font-label-md text-label-md text-outline">05 Nov, 2023</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold mt-2 group-hover:text-executive-blue transition-colors">Webinar: IA Generativa en Finanzas</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">videocam</span> Evento Online
+                            </p>
+</div>
+<div class="p-6 hover:bg-surface-container transition-colors cursor-pointer group">
+<div class="flex justify-between items-start">
+<span class="bg-surface-variant text-on-surface-variant font-label-md text-label-md px-2 py-1 rounded">Lista de Espera</span>
+<span class="font-label-md text-label-md text-outline">12 Nov, 2023</span>
+</div>
+<h4 class="font-body-md text-body-md font-bold mt-2 group-hover:text-executive-blue transition-colors">Cena de Networking Exclusiva CEO</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">restaurant</span> Club de la Unión
+                            </p>
+</div>
+</div>
+<div class="p-6 bg-surface-container-lowest">
+<button class="w-full border border-executive-blue text-executive-blue font-label-md text-label-md py-3 rounded-lg hover:bg-executive-blue hover:text-white transition-all">Explorar más eventos</button>
+</div>
+</section>
+<!-- Billing & Settings -->
+<section class="billing-card bg-surface-container-lowest border border-surface-border rounded-lg p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-4">Facturación</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Último Pago</span>
+<span class="font-label-md text-label-md font-bold">$1,200.00 USD</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant">Método</span>
+<span class="flex items-center gap-2 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">credit_card</span> VISA **** 4242
+                                </span>
+</div>
+<button class="text-executive-blue font-label-md text-label-md hover:underline flex items-center gap-1 mt-4">
+<span class="material-symbols-outlined text-[18px]">download</span> Descargar facturas anteriores
+                            </button>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-4">Seguridad</h3>
+<div class="space-y-3">
+<button class="w-full text-left font-body-md text-body-md py-2 border-b border-surface-border hover:text-executive-blue transition-colors flex justify-between items-center">
+                                Cambiar contraseña <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="w-full text-left font-body-md text-body-md py-2 border-b border-surface-border hover:text-executive-blue transition-colors flex justify-between items-center">
+                                Autenticación de dos pasos <span class="text-accent-amber font-label-md text-[12px] uppercase">Activa</span>
+</button>
+<button class="w-full text-left font-body-md text-body-md py-2 border-b border-surface-border hover:text-executive-blue transition-colors flex justify-between items-center">
+                                Sesiones activas <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-4">Notificaciones</h3>
+<div class="space-y-4">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface-variant">Reportes Diarios</span>
+<input checked="" class="rounded border-surface-border text-executive-blue focus:ring-executive-blue" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface-variant">Alertas de Eventos</span>
+<input checked="" class="rounded border-surface-border text-executive-blue focus:ring-executive-blue" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface-variant">Newsletter Semanal</span>
+<input class="rounded border-surface-border text-executive-blue focus:ring-executive-blue" type="checkbox"/>
+</label>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop mt-section-gap flex flex-col md:flex-row justify-between items-center gap-gutter border-t border-surface-border bg-surface-container-low dark:bg-editorial-ink">
+<div class="flex flex-col items-center md:items-start gap-4">
+<span class="font-headline-md text-headline-md font-bold text-editorial-ink dark:text-surface-bright">La Organización</span>
+<p class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant">© 2024 La Organización. Todos los derechos reservados.</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-gutter">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-executive-blue dark:hover:text-primary-fixed underline transition-all" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-executive-blue dark:hover:text-primary-fixed underline transition-all" href="#">Términos de Uso</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-executive-blue dark:hover:text-primary-fixed underline transition-all" href="#">Contacto</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-executive-blue dark:hover:text-primary-fixed underline transition-all" href="#">LinkedIn</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-executive-blue dark:hover:text-primary-fixed underline transition-all" href="#">Idioma</a>
+</nav>
+</footer>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('section, article').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.classList.add('shadow-md');
+                el.style.transform = 'translateY(-2px)';
+                el.style.transition = 'all 0.3s ease';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.classList.remove('shadow-md');
+                el.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

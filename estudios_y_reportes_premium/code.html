@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Hanken+Grotesk:wght@500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .premium-gradient {
+            background: linear-gradient(135deg, rgba(31, 109, 177, 0.05) 0%, rgba(240, 165, 0, 0.05) 100%);
+        }
+        .card-hover-effect {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 12px 32px rgba(13, 30, 48, 0.08);
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-container": "#e1ecff",
+                        "secondary-fixed": "#d3e4fd",
+                        "tertiary": "#704b00",
+                        "on-primary-fixed": "#001d36",
+                        "on-tertiary-container": "#ffe8cb",
+                        "surface-tint": "#0261a4",
+                        "tertiary-fixed-dim": "#ffba44",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#d3e4fd",
+                        "executive-blue": "#1F6DB1",
+                        "background": "#f8f9fa",
+                        "surface-container": "#edeeef",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed": "#0b1c2e",
+                        "on-primary-fixed-variant": "#00497e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#281800",
+                        "secondary-fixed-dim": "#b7c8e0",
+                        "surface-card-dark": "#162B40",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-fixed-variant": "#38485c",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1f6db1",
+                        "on-surface": "#191c1d",
+                        "primary-fixed-dim": "#9fcaff",
+                        "inverse-primary": "#9fcaff",
+                        "tertiary-fixed": "#ffddaf",
+                        "surface": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "outline": "#717782",
+                        "on-surface-variant": "#414750",
+                        "on-background": "#191c1d",
+                        "accent-amber": "#F0A500",
+                        "outline-variant": "#c1c7d2",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-error-container": "#93000a",
+                        "editorial-ink": "#0D1E30",
+                        "surface-border": "#E2E8F0",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#56667b",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#d9dadb",
+                        "secondary": "#506074",
+                        "surface-bright": "#f8f9fa",
+                        "primary-fixed": "#d2e4ff",
+                        "primary": "#005490",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bg-dark": "#0D1E30",
+                        "tertiary-container": "#8f6100"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "section-gap": "80px",
+                        "component-gap": "16px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Source Serif 4"],
+                        "label-md": ["Hanken Grotesk"],
+                        "nav-link": ["Hanken Grotesk"],
+                        "headline-md": ["Source Serif 4"],
+                        "headline-lg": ["Source Serif 4"],
+                        "display-lg": ["Source Serif 4"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "nav-link": ["15px", {"lineHeight": "24px", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] py-8 z-50 bg-surface border-r border-surface-border">
+<div class="px-8 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Comunidad Ejecutiva</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../home_portada_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-nav-link text-nav-link">Home</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../art_culo_anal_tico_premium/code.html">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-nav-link text-nav-link">Economía</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../panel_de_administraci_n_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="newspaper">newspaper</span>
+<span class="font-nav-link text-nav-link">Noticias</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../directorio_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-nav-link text-nav-link">Directorio CEO</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../agenda_de_eventos_ejecutivos/code.html">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-nav-link text-nav-link">Agenda</span>
+</a>
+<a class="flex items-center gap-component-gap bg-secondary-container text-executive-blue border-l-4 border-executive-blue px-8 py-3" href="../estudios_y_reportes_premium/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-nav-link text-nav-link">Estudios</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../mi_cuenta_perfil_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-nav-link text-nav-link">Mi Cuenta</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[280px] min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-16 bg-surface border-b border-surface-border">
+<div class="flex items-center gap-gutter">
+<button class="lg:hidden p-2 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="hidden md:flex items-center gap-4 bg-surface-container px-4 py-2 rounded-lg">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 font-body-md" placeholder="Buscar reportes o sectores..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant border border-surface-border">
+<img alt="Foto de perfil del ejecutivo" data-alt="A professional headshot of a senior executive male in a tailored navy blue suit against a soft-focus office background. High-key lighting emphasizes clarity and corporate authority, maintaining the premium light-mode aesthetic of the organization. The mood is confident, calm, and intellectually rigorous." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0bOflnMDw7F7lQiwfRqw43bjCEgvO3O0Tx8B4UG1pcwQKXwgP529CqCDHkUUmgWFsduE23yPTuq9EqJAQOBJq6nEuGaABt2wu3Qlfe8997tt6zKwbTe_29NLCfOO5fUaQ6n0ANJVWPbTg2KUGIVLjPjOAPQRK5RlfcUrPSvo0G4CQQqDez20UpQsmnBTfzfMY1GJLPPQFsckB5hyDqchnFOQoq6CPaB7xzBh9N-FEmtZoDJruqFarLiS8RZSIZbDEfjwjfdix6I8"/>
+</div>
+</div>
+</header>
+<!-- Content Section -->
+<section class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<!-- Hero Header -->
+<div class="mb-section-gap">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter border-b-2 border-editorial-ink pb-8">
+<div class="max-w-2xl">
+<span class="font-label-md text-label-md text-executive-blue uppercase tracking-widest mb-2 block">Inteligencia de Mercado</span>
+<h2 class="font-display-lg text-display-lg text-editorial-ink mb-4">Estudios y Reportes Estratégicos</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Acceda a la biblioteca exclusiva de análisis técnicos, proyecciones macroeconómicas e informes sectoriales curados para la alta dirección.</p>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-6 py-3 bg-editorial-ink text-white rounded-lg font-nav-link hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-xl" data-icon="auto_awesome">auto_awesome</span>
+                            Suscripción Premium
+                        </button>
+</div>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="flex flex-col md:flex-row gap-gutter mb-12 items-center justify-between">
+<div class="flex flex-wrap gap-4 items-center">
+<span class="font-label-md text-label-md text-outline">Filtrar por:</span>
+<button class="px-4 py-2 bg-executive-blue text-white rounded-full font-label-md text-sm">Todos</button>
+<button class="px-4 py-2 border border-surface-border text-on-surface-variant rounded-full font-label-md text-sm hover:border-executive-blue transition-colors">Agroindustria</button>
+<button class="px-4 py-2 border border-surface-border text-on-surface-variant rounded-full font-label-md text-sm hover:border-executive-blue transition-colors">Finanzas</button>
+<button class="px-4 py-2 border border-surface-border text-on-surface-variant rounded-full font-label-md text-sm hover:border-executive-blue transition-colors">Tecnología</button>
+<button class="px-4 py-2 border border-surface-border text-on-surface-variant rounded-full font-label-md text-sm hover:border-executive-blue transition-colors">Infraestructura</button>
+</div>
+<div class="flex items-center gap-4 min-w-[200px]">
+<select class="w-full bg-surface-container-low border-surface-border rounded-lg font-label-md text-on-surface focus:ring-executive-blue">
+<option>Año: 2025</option>
+<option>Año: 2024</option>
+<option>Año: 2023</option>
+</select>
+</div>
+</div>
+<!-- Bento Grid of Reports -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Report Card 1 -->
+<article class="bg-white border border-surface-border rounded-lg overflow-hidden flex flex-col card-hover-effect premium-gradient">
+<div class="aspect-[4/5] relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A professional document cover for an economic report titled 'Reporte de Costos Avícolas Q1 2025'. The cover features a minimalist grid layout, a sophisticated photography of a modern high-tech farm interior, and clean sans-serif typography in deep blues and grays. The lighting is bright and architectural, suggesting intellectual rigor and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHw3t8L0exe9siTTpyAqlm2YxTNhGVhJwU7hBqHYG_tnGLA3w9GiAcSTmYTwWFomu6WmhrqGNIkUTngOqXinSxEOkxfOi7VPpcnAsWnAzZXDkV2zJBEvEmjj-Q-QBD5BwYEhmc_eTCvG9FXwfr3VhQaGVAAGpng82Cah3nhDfqovDk6Hm-PAcrbPf7My6t639SBKBfpZZ50aCqz76DJaa9nXhjmAXhCYW0j7Vw0SiBemy-5-clItoQiyG2LR1skgwH8nBd3T3L9UE"/>
+<div class="absolute inset-0 bg-editorial-ink/20 group-hover:bg-editorial-ink/0 transition-colors"></div>
+<div class="absolute top-4 left-4">
+<span class="bg-accent-amber text-editorial-ink font-label-md text-[10px] uppercase px-3 py-1 rounded shadow-sm">Premium Exclusive</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-executive-blue">Sector Agroindustrial</span>
+<span class="font-label-md text-label-md text-outline">15 ENE 2025</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-3 leading-tight">Reporte de Costos Avícolas Q1 2025</h3>
+<p class="font-body-md text-on-surface-variant mb-6 flex-1">Análisis detallado sobre la volatilidad de insumos básicos y proyecciones de rentabilidad para el primer trimestre del año.</p>
+<div class="flex items-center justify-between pt-6 border-t border-surface-border">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span class="font-label-md text-xs">PDF · 4.2 MB</span>
+</div>
+<button class="flex items-center gap-2 text-executive-blue font-bold hover:underline transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Descargar
+                            </button>
+</div>
+</div>
+</article>
+<!-- Report Card 2 -->
+<article class="bg-white border border-surface-border rounded-lg overflow-hidden flex flex-col card-hover-effect">
+<div class="aspect-[4/5] relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A clean, minimalist magazine-style cover for a 'Global Markets Outlook 2025'. The image features an abstract data visualization of stock market trends in cool blue and silver tones. The design is elegant, uncluttered, and professional, reflecting the high-stakes environment of executive decision-making. The overall palette is white and corporate blue." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj5JgENVmbBQZjLgcQRMD3UMLwVHYRND_lvMrWd4iUB1LoKJp4urJOSkV7RZwJOHwMp21XJFwr1b2dlpolSCutvS2x8fderW1KpQTxcotpchRKt19x6CeKPysk3OMfExrznhRWU6ARirM2tzJZHMbc2M6Cxa_WbyiMWp3BE9glGXKingIsjmQIP7LGPBJ3eBvAMpXOGsCgwCADLuNpfAI-U9T58_mgAoFoGlFWQkSwT1VePgKrZ-ws5Y9jNZrxK144KYK0GnwlwUQ"/>
+<div class="absolute top-4 left-4">
+<span class="bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase px-3 py-1 rounded shadow-sm">Abierto</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-executive-blue">Macroeconomía</span>
+<span class="font-label-md text-label-md text-outline">02 ENE 2025</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-3 leading-tight">Perspectivas Globales y Tasas de Interés</h3>
+<p class="font-body-md text-on-surface-variant mb-6 flex-1">Impacto de las decisiones de la FED en las economías emergentes de Latinoamérica para el ciclo 2025.</p>
+<div class="flex items-center justify-between pt-6 border-t border-surface-border">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span class="font-label-md text-xs">PDF · 2.8 MB</span>
+</div>
+<button class="flex items-center gap-2 text-executive-blue font-bold hover:underline transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Descargar
+                            </button>
+</div>
+</div>
+</article>
+<!-- Report Card 3 -->
+<article class="bg-white border border-surface-border rounded-lg overflow-hidden flex flex-col card-hover-effect premium-gradient">
+<div class="aspect-[4/5] relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A futuristic and professional report cover about AI and Corporate Governance. It features a sophisticated digital mesh of glowing lines and particles representing a network, set against a dark navy editorial-ink background. The typography is bold and modern. The scene conveys a sense of cutting-edge technology tempered by corporate stability and wisdom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeFOHjkmcYhw_GGAgX8oOBIKXFykL9O7QsMNZNQToHyO3IxxOSOj6HBEPl68dr5xLVsckyFs26XklX7jDnnZeGJOTjHGiTNHkChlwcJBMWutZmGwpwkSiehwxl5E2x5xJJN6Y7eOLcRAeN0Tu5wzYmlhuJ77V1DkyMfVOXfol_pEHTnoc3dPYau_VnExXlmbKDCUL-Ay3kDYwD2jGan4mmxXLj9XbMgYXomwnId4bLFaeAGA1YtC8xlLmkSflcrdRP7tdJKDGvR0M"/>
+<div class="absolute top-4 left-4">
+<span class="bg-accent-amber text-editorial-ink font-label-md text-[10px] uppercase px-3 py-1 rounded shadow-sm">Premium Exclusive</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-executive-blue">Tecnología</span>
+<span class="font-label-md text-label-md text-outline">28 DIC 2024</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-3 leading-tight">IA Generativa en el Gobierno Corporativo</h3>
+<p class="font-body-md text-on-surface-variant mb-6 flex-1">Estudio sobre la implementación de herramientas de IA en juntas directivas para la toma de decisiones basada en datos.</p>
+<div class="flex items-center justify-between pt-6 border-t border-surface-border">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span class="font-label-md text-xs">PDF · 5.5 MB</span>
+</div>
+<button class="flex items-center gap-2 text-executive-blue font-bold hover:underline transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Descargar
+                            </button>
+</div>
+</div>
+</article>
+<!-- Report Card 4 (Horizontal / Asymmetric) -->
+<article class="md:col-span-2 bg-editorial-ink text-white rounded-lg overflow-hidden flex flex-col md:flex-row card-hover-effect">
+<div class="md:w-1/2 relative overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A cinematic architectural shot of a modern glass skyscraper reflecting a clear blue sky. The photo is high-contrast with deep shadows and brilliant highlights, conveying a sense of monumental scale and corporate power. The image serves as the background for a Real Estate Investment report, maintaining the high-end editorial authority of the organization." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy-g5pX5JPRhFsqakVvzrRumv52BVA71dtIrWQI0xWYs0DS5r-wB9_2H7guYuBMHLVZFCZ7NHVs_xtjL58Hr4Wksnwmr5zQ5ikiq0mpUp3XwdlwSUzLiKB_oItSvE28WhVU4YfwaE4LZCSkcyvOVNUjw7NesBuOPQhrEYHHFJobgaf5Z31kvhgKa6z-PJhAD_qxQOyzP71VDzc62S1pual9XLwGVh9Y92YD-4lTb3nWl7VoF1JOzABfpJpjGdvi3jezlvkSnMOUW4"/>
+<div class="absolute inset-0 bg-gradient-to-r from-editorial-ink via-editorial-ink/40 to-transparent"></div>
+</div>
+<div class="md:w-1/2 p-8 flex flex-col justify-center">
+<span class="font-label-md text-label-md text-accent-amber mb-4 uppercase tracking-widest">Informe Especial Anual</span>
+<h3 class="font-headline-lg text-headline-lg mb-4 text-white">Estado de la Inversión Inmobiliaria 2025</h3>
+<p class="font-body-md text-surface-variant mb-8">Un compendio exhaustivo de 120 páginas sobre el mercado de oficinas A+, centros logísticos y el auge del 'nearshoring' en la región.</p>
+<div class="flex items-center gap-6">
+<button class="bg-accent-amber text-editorial-ink px-8 py-3 rounded-lg font-bold hover:scale-105 transition-transform flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                                Descarga Premium
+                            </button>
+<span class="font-label-md text-sm text-outline-variant">PDF · 12.4 MB</span>
+</div>
+</div>
+</article>
+<!-- Report Card 5 -->
+<article class="bg-white border border-surface-border rounded-lg overflow-hidden flex flex-col card-hover-effect">
+<div class="aspect-[4/5] relative overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A professional team of executives in a bright, modern glass-walled boardroom. The composition focuses on a whiteboard with clean charts and diagrams, conveying collaboration and strategic planning. The lighting is natural and soft, reinforcing the minimalist and sober aesthetic of a VIP corporate environment. The overall mood is focused and productive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkDo1x-Mlus4_ngtJrnfJgDABZ13J-7k2k_dW9N_99p21llx3cA3WyYmVsRiUgmJH1ckXBAzCwlioZU0DWSDoCsYa1d2K0d6s-2hxLZHM7wYtCHdVlx0Nxg4sOGZu_RFXJMSptLp7lC8DFqnggLilSCCt8wrkOiqWxNGRIih_DsH-P2cD0qOUOWPp34mXTkTnaVMjrNT-XBFaBufaxp3CJr2NJL9c3iwY74rOA6rF2V4y3Yei4OMADf6NSGMURn96OPYKw0JwOVBQ"/>
+<div class="absolute top-4 left-4">
+<span class="bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase px-3 py-1 rounded shadow-sm">Abierto</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-md text-label-md text-executive-blue">Recursos Humanos</span>
+<span class="font-label-md text-label-md text-outline">12 DIC 2024</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-3 leading-tight">Retención de Talento Ejecutivo Post-2024</h3>
+<p class="font-body-md text-on-surface-variant mb-6 flex-1">Tendencias en compensación y beneficios no monetarios solicitados por la C-Suite en la nueva era híbrida.</p>
+<div class="flex items-center justify-between pt-6 border-t border-surface-border">
+<div class="flex items-center gap-2 text-outline">
+<span class="material-symbols-outlined text-lg" data-icon="description">description</span>
+<span class="font-label-md text-xs">PDF · 3.1 MB</span>
+</div>
+<button class="flex items-center gap-2 text-executive-blue font-bold hover:underline transition-all">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                                Descargar
+                            </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Soft Paywall / CTA for more reports -->
+<div class="mt-section-gap relative p-12 rounded-xl border border-surface-border bg-white text-center overflow-hidden">
+<div class="absolute inset-0 premium-gradient opacity-50"></div>
+<div class="relative z-10 max-w-xl mx-auto">
+<span class="material-symbols-outlined text-4xl text-accent-amber mb-6" data-icon="lock" style="font-variation-settings: 'FILL' 1;">lock</span>
+<h3 class="font-headline-lg text-headline-lg text-editorial-ink mb-4">¿Busca análisis más profundos?</h3>
+<p class="font-body-lg text-on-surface-variant mb-8">Obtenga acceso ilimitado a más de 500 reportes históricos, bases de datos crudas y webinars exclusivos con los autores de los estudios.</p>
+<button class="bg-executive-blue text-white px-10 py-4 rounded-lg font-bold text-lg hover:shadow-lg transition-all">
+                        Hacerse Miembro Premium
+                    </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop mt-section-gap flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-low border-t border-surface-border">
+<div class="flex flex-col items-center md:items-start">
+<h4 class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</h4>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2">© 2024 La Organización. Todos los derechos reservados.</p>
+</div>
+<nav class="flex gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Términos de Uso</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Contacto</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">LinkedIn</a>
+</nav>
+<div class="flex items-center gap-2 text-executive-blue font-semibold font-label-md">
+<span class="material-symbols-outlined text-lg" data-icon="language">language</span>
+<span>Español (Latam)</span>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interactions for filters
+        const filterButtons = document.querySelectorAll('.flex.flex-wrap.gap-4.items-center button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-executive-blue', 'text-white');
+                    b.classList.add('border', 'border-surface-border', 'text-on-surface-variant');
+                });
+                btn.classList.add('bg-executive-blue', 'text-white');
+                btn.classList.remove('border', 'border-surface-border', 'text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

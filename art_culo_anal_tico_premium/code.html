@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;600;700&amp;family=Hanken+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-border": "#E2E8F0",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#0b1c2e",
+                    "on-tertiary-fixed": "#281800",
+                    "on-secondary-fixed-variant": "#38485c",
+                    "tertiary": "#704b00",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed-variant": "#00497e",
+                    "surface-tint": "#0261a4",
+                    "outline-variant": "#c1c7d2",
+                    "secondary-fixed-dim": "#b7c8e0",
+                    "secondary-container": "#d3e4fd",
+                    "on-background": "#191c1d",
+                    "inverse-surface": "#2e3132",
+                    "inverse-primary": "#9fcaff",
+                    "on-tertiary-fixed-variant": "#614000",
+                    "tertiary-fixed-dim": "#ffba44",
+                    "surface-bg-dark": "#0D1E30",
+                    "surface-card-dark": "#162B40",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-container": "#e1ecff",
+                    "surface-dim": "#d9dadb",
+                    "executive-blue": "#1F6DB1",
+                    "on-surface-variant": "#414750",
+                    "on-surface": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d3e4fd",
+                    "tertiary-container": "#8f6100",
+                    "on-secondary-container": "#56667b",
+                    "primary-fixed": "#d2e4ff",
+                    "primary-container": "#1f6db1",
+                    "background": "#f8f9fa",
+                    "on-primary-fixed": "#001d36",
+                    "tertiary-fixed": "#ffddaf",
+                    "editorial-ink": "#0D1E30",
+                    "primary": "#005490",
+                    "primary-fixed-dim": "#9fcaff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "outline": "#717782",
+                    "accent-amber": "#F0A500",
+                    "on-tertiary-container": "#ffe8cb",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary": "#506074"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "section-gap": "80px",
+                    "gutter": "24px",
+                    "component-gap": "16px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Source Serif 4"],
+                    "nav-link": ["Hanken Grotesk"],
+                    "headline-md": ["Source Serif 4"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Source Serif 4"],
+                    "display-lg": ["Source Serif 4"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "nav-link": ["15px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #f8f9fa; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .paywall-gradient { background: linear-gradient(to bottom, rgba(248,249,250,0) 0%, rgba(248,249,250,1) 80%); }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] py-8 z-50 bg-surface border-r border-surface-border">
+<div class="px-8 mb-12">
+<h1 class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</h1>
+<p class="font-label-md text-label-md text-on-surface-variant mt-1">Comunidad Ejecutiva</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../home_portada_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-nav-link text-nav-link">Home</span>
+</a>
+<a class="flex items-center gap-component-gap bg-secondary-container text-executive-blue border-l-4 border-executive-blue px-8 py-3" href="../art_culo_anal_tico_premium/code.html">
+<span class="material-symbols-outlined text-executive-blue" data-icon="trending_up">trending_up</span>
+<span class="font-nav-link text-nav-link">Economía</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../panel_de_administraci_n_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="newspaper">newspaper</span>
+<span class="font-nav-link text-nav-link">Noticias</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../directorio_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-nav-link text-nav-link">Directorio CEO</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../agenda_de_eventos_ejecutivos/code.html">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-nav-link text-nav-link">Agenda</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../estudios_y_reportes_premium/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-nav-link text-nav-link">Estudios</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../mi_cuenta_perfil_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-nav-link text-nav-link">Mi Cuenta</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-[280px] min-h-screen bg-surface">
+<!-- TopAppBar (Mobile & Scroll) -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-16 bg-surface border-b border-surface-border lg:hidden">
+<span class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</span>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-executive-blue" data-icon="notifications">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="Perfil" data-alt="A professional close-up portrait of a senior Latin American male executive in a charcoal grey suit and crisp white shirt. The background is a blurred high-end corporate office setting with soft, natural lighting. The mood is authoritative yet approachable, reflecting the premium minimalist aesthetic of a modern business community platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxrpUqTSuyQgHIpSPPyBRhtgHqvBPYDm2rb04AitXPYh1Tr-IEVVrfoiCFASOSUxwjybd0i6jBiEJrG_OzWoqNS4ydIn6dUnFSvZsvMR3tGvGLoxj6dRY3tOT7IG22eC0vlik_ygIHgfLO4o9JZ1XPKAaw94o8EeG1K71ekiOciUouWF_34cd9aoyiRnhV1UdrtdxJYtalE2hE1HFQKpwcdFrjXijWd4VfjP-JHevj4BrCoE_W7OXRkAVsLeZ695YPPkv-jesHVC0"/>
+</div>
+</div>
+</header>
+<!-- Article Content -->
+<article class="max-w-[800px] mx-auto px-margin-mobile md:px-gutter lg:py-section-gap py-10">
+<!-- Metadata Header -->
+<div class="mb-10 text-center md:text-left">
+<span class="font-label-md text-label-md text-executive-blue uppercase tracking-widest border-b-2 border-executive-blue pb-1">Economía</span>
+<h1 class="font-display-lg text-display-lg text-editorial-ink mt-6 mb-8 leading-tight">La Reconfiguración de las Cadenas de Suministro en América Latina: Oportunidades 2025</h1>
+<div class="flex flex-col md:flex-row md:items-center gap-4 py-6 border-y border-surface-border">
+<div class="flex items-center gap-3">
+<img alt="Autor" class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a mature female executive with an intelligent and confident expression. She is wearing a modern navy blue blazer in a brightly lit, professional environment with minimalist decor. The lighting is soft and flattering, emphasizing a clean and high-authority editorial feel consistent with a premium financial magazine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_1uUQn9s4-Ti7hu8_6dmPJRKJpbFYhenCdZUA1BFvUeKvEfr0iuUG-tcdIZSTEqgw7nIj8bjr1WzpDMPzJ8q0oLaMbwCdi9jUMTKGYqSc1eS55fNqyqSxiVpoNHpGEqcHlYDojP8vW58MVuFAEyCg7E31EmEGKoelCOgPq4q2pe9vSpD_GRKZhdgEu9MbUI1SfX8V_oeh3z8EJWDWNxAjDP3MRm31TbZu3MPeja0U-QOMBK42bRTr9Okp3CTyQRfdn6foD7FpNCE"/>
+<div>
+<p class="font-body-md font-semibold text-editorial-ink">Dra. Elena Valenzuela</p>
+<p class="font-label-md text-on-surface-variant italic text-xs">Directora de Estrategia Global, LatAm Vision</p>
+</div>
+</div>
+<div class="md:ml-auto flex items-center gap-6 text-on-surface-variant font-label-md">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" data-icon="calendar_today">calendar_today</span> 14 Nov, 2024</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span> 12 min de lectura</span>
+</div>
+</div>
+</div>
+<!-- Hero Image -->
+<figure class="mb-12">
+<img alt="Puerto Logístico" class="w-full aspect-video object-cover rounded-lg" data-alt="A wide-angle, high-quality photograph of a bustling deep-water port at twilight. Massive shipping containers are stacked in organized geometric patterns, illuminated by powerful industrial floodlights that cast long, dramatic shadows. The color palette is dominated by deep blues and metallic greys, creating a mood of industrial precision and global economic authority. High-end editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvCssasYM9jRyK5ShrKpO6vet5YQQVAOQYO7C0_OnM4NKtYVwQJxEyI77oniCNmPS8bZguVoOXFJNKk0_zNKByQiiHoIALXX8bOmj6JJ-Rz5RnPxX9F07BDSJogRsHAMGN8QYZZEQwB4RA1H3qXFaCdVB1JtPwZVkK-tM724DZjwREUOSukIf4Wf0DMkNE8g1Qu7I-FVN3ltw9QGsT_3az0hwUcPHZdXq9g5aRjSRkVakv8r0IKZQsOScaXb5UJbh2tjxjfaVdwsc"/>
+<figcaption class="mt-3 font-label-md text-on-surface-variant text-center text-xs italic">Puertos de alta eficiencia en la región se preparan para el incremento del comercio intrarregional. Foto: Archivo 'La Organización'.</figcaption>
+</figure>
+<!-- Content Body -->
+<div class="font-headline-md text-body-lg text-on-surface leading-relaxed space-y-8">
+<p class="first-letter:text-7xl first-letter:font-bold first-letter:text-editorial-ink first-letter:mr-3 first-letter:float-left">E</p>
+<p>l panorama macroeconómico global está atravesando una transformación sin precedentes. Tras décadas de globalización acelerada, estamos siendo testigos de un retorno estratégico hacia el "nearshoring". Para los líderes ejecutivos en América Latina, esto no es simplemente un cambio de tendencia, sino una ventana de oportunidad de una década que exige una respuesta ágil y sofisticada.</p>
+<p>Históricamente, la región ha dependido de las exportaciones de materias primas. Sin embargo, el nuevo paradigma sugiere una integración más profunda en los procesos de manufactura avanzada y servicios tecnológicos. La infraestructura logística, anteriormente un cuello de botella, está recibiendo inversiones privadas récord que prometen reducir los tiempos de tránsito hacia los mercados norteamericanos en un 40%.</p>
+<!-- Data Visualisation Widget -->
+<div class="my-12 p-8 bg-surface-container-low border border-surface-border rounded-xl">
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-6">Inversión Directa en Infraestructura (2020-2025)</h3>
+<div class="flex items-end gap-4 h-48 mb-6">
+<div class="flex-1 bg-executive-blue/20 h-[30%] rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-editorial-ink text-white text-[10px] px-2 py-1 rounded">2.4B</div>
+</div>
+<div class="flex-1 bg-executive-blue/40 h-[45%] rounded-t-sm relative group"></div>
+<div class="flex-1 bg-executive-blue/60 h-[60%] rounded-t-sm relative group"></div>
+<div class="flex-1 bg-executive-blue/80 h-[85%] rounded-t-sm relative group"></div>
+<div class="flex-1 bg-executive-blue h-full rounded-t-sm relative group">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-accent-amber text-editorial-ink font-bold text-[10px] px-2 py-1 rounded">8.2B (Est.)</div>
+</div>
+</div>
+<div class="flex justify-between font-label-md text-[10px] text-on-surface-variant uppercase tracking-wider">
+<span>2020</span>
+<span>2021</span>
+<span>2022</span>
+<span>2023</span>
+<span>2024*</span>
+</div>
+<p class="mt-4 font-label-md text-xs text-on-surface-variant italic">*Proyecciones basadas en compromisos de inversión de capital privado.</p>
+</div>
+<p>La resiliencia operativa se ha convertido en el nuevo KPI dorado. Las empresas que logren diversificar sus centros de producción y digitalizar sus canales de distribución no solo sobrevivirán a la volatilidad, sino que capturarán cuotas de mercado que antes parecían inalcanzables.</p>
+<!-- Pull Quote -->
+<blockquote class="my-12 border-l-4 border-accent-amber pl-8 py-4">
+<p class="font-headline-lg text-headline-lg text-editorial-ink italic">"La soberanía logística será el diferencial competitivo más crítico para el ejecutivo latinoamericano en el próximo lustro."</p>
+<cite class="block mt-4 font-label-md text-on-surface-variant">— Comité de Análisis Económico de La Organización</cite>
+</blockquote>
+<p>Sin embargo, el capital humano sigue siendo el reto principal. La transición hacia industrias de mayor valor agregado requiere una reestructuración profunda de los programas de capacitación ejecutiva y técnica. Es aquí donde la colaboración público-privada debe dejar de ser un eslogan para convertirse en una hoja de ruta pragmática...</p>
+</div>
+<!-- Premium Paywall -->
+<div class="relative mt-[-100px] mb-section-gap">
+<div class="h-[400px] paywall-gradient flex flex-col items-center justify-end pb-12">
+<div class="max-w-lg w-full bg-editorial-ink text-white p-10 rounded-xl shadow-2xl text-center">
+<span class="material-symbols-outlined text-accent-amber text-4xl mb-4" data-icon="lock" data-weight="fill">lock</span>
+<h2 class="font-headline-md text-headline-md mb-4">Contenido Exclusivo para Miembros</h2>
+<p class="font-body-md text-on-surface-variant text-slate-300 mb-8">Usted ha alcanzado su límite de artículos gratuitos este mes. Únase a la comunidad de líderes más influyente de la región para acceder a este análisis completo y otros estudios estratégicos.</p>
+<div class="flex flex-col gap-4">
+<button class="bg-executive-blue hover:bg-primary py-4 px-8 rounded-lg font-label-md text-label-md transition-all">
+                                SUSCRIBIRSE AHORA
+                            </button>
+<div class="flex items-center justify-center gap-2">
+<span class="h-[1px] w-12 bg-slate-700"></span>
+<span class="text-xs uppercase tracking-widest text-slate-500">o</span>
+<span class="h-[1px] w-12 bg-slate-700"></span>
+</div>
+<button class="border border-slate-700 hover:bg-slate-800 py-3 px-8 rounded-lg font-label-md text-label-md transition-all">
+                                INICIAR SESIÓN
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Reads -->
+<section class="border-t border-surface-border pt-section-gap">
+<div class="flex justify-between items-end mb-8">
+<h3 class="font-headline-md text-headline-md text-editorial-ink">Lecturas Relacionadas</h3>
+<a class="font-label-md text-executive-blue hover:underline" href="#">Ver todas</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Related Card 1 -->
+<a class="group block border border-surface-border p-4 rounded-lg hover:border-executive-blue transition-all" href="#">
+<img alt="Gráficos" class="w-full aspect-[16/9] object-cover mb-4 grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A macro view of a high-resolution data visualization screen showing complex financial market trends with glowing lines and bars. The lighting is low-key with sharp highlights, creating a tech-focused, professional atmosphere. The aesthetic is sophisticated and minimalist, using a primary palette of navy and accent gold." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvVvtBLuQh9-B0sph4ZfeUBH8uq9-n5jk5yfG6EQqVve1zw_nzraQqqUgJIBtS6dOKdInI0sl9HmgxZa7lbEnBrdpOMxVadUB9Hfz1e9Jxm8cruxoMFU3zKV5jAJ9kBhTKkOB0FUeJgGUPJO5a09XyPWwpoh-thXban1xazMK2SGIMwQrPl4jFOpAkhmVblJH8EjUXdqYMmrKVeZkG5X71-HB2xLeZnPkV4rzk0Ztjqs7DnByMdQIExrWZbVbOgAnxwaNyPPQj0Ag"/>
+<span class="font-label-md text-[10px] text-executive-blue uppercase tracking-widest">Estudios</span>
+<h4 class="font-headline-md text-[18px] text-editorial-ink mt-2 mb-2 group-hover:text-executive-blue transition-colors">Digitalización Bancaria: El fin del efectivo en el Cono Sur</h4>
+<div class="flex items-center gap-3 mt-4">
+<span class="font-label-md text-xs text-on-surface-variant italic">Por Roberto Méndez</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span class="font-label-md text-xs text-on-surface-variant">8 min</span>
+</div>
+</a>
+<!-- Related Card 2 -->
+<a class="group block border border-surface-border p-4 rounded-lg hover:border-executive-blue transition-all" href="#">
+<img alt="Reunión Ejecutiva" class="w-full aspect-[16/9] object-cover mb-4 grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A candid, high-end editorial shot of a group of diverse executives engaged in a serious discussion around a minimalist, dark wood boardroom table. The lighting is dramatic and warm, filtering through large windows. The overall feel is one of intellectual depth, power, and refined corporate culture, adhering to a minimalist light-mode aesthetic with dark accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGXy720z-7hOOxOSUwOpAuvrKAXsafYxy18-HBtQYtOGHxIMxzKFmYJa0V-ZNrGrWV8fAythvkr_wbrTxVW791L7vXlXFbLahiiXwTghZYTT8hnh47iTj8WRZnkko9PxIGnqz5LQmCdWWZLDzghwN0264y1Ed8fEtOHn57BHiiElOyl1mif--osfIrsfQExo20YdibUiCROqnKYmB1gXoCrLWHoT8Gfi-F57_Fv9EOy3hYWH35O6vOUduR5xKAP6fnUqFjLacqFDY"/>
+<span class="font-label-md text-[10px] text-executive-blue uppercase tracking-widest">Liderazgo</span>
+<h4 class="font-headline-md text-[18px] text-editorial-ink mt-2 mb-2 group-hover:text-executive-blue transition-colors">Gestión de Talento Senior en la Era de la IA Generativa</h4>
+<div class="flex items-center gap-3 mt-4">
+<span class="font-label-md text-xs text-on-surface-variant italic">Por Lucía Ferrán</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span class="font-label-md text-xs text-on-surface-variant">15 min</span>
+</div>
+</a>
+</div>
+</section>
+</article>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop mt-section-gap flex flex-col md:flex-row justify-between items-center gap-gutter border-t border-surface-border bg-surface-container-low">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2">© 2024 La Organización. Todos los derechos reservados.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Términos de Uso</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Contacto</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">LinkedIn</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Idioma</a>
+</div>
+</footer>
+</main>
+<!-- Interactions -->
+<script>
+        // Progress bar interaction
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            const progress = document.getElementById("progressBar");
+            if(progress) progress.style.width = scrolled + "%";
+        };
+
+        // Create a scroll progress bar
+        const scrollBar = document.createElement('div');
+        scrollBar.id = 'progressBar';
+        scrollBar.className = 'fixed top-0 left-0 h-1 bg-executive-blue z-[100] transition-all duration-150';
+        scrollBar.style.width = '0%';
+        document.body.appendChild(scrollBar);
+    </script>
+</body></html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:wght@600;700&amp;family=Hanken+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-border": "#E2E8F0",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#0b1c2e",
+                    "on-tertiary-fixed": "#281800",
+                    "on-secondary-fixed-variant": "#38485c",
+                    "tertiary": "#704b00",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed-variant": "#00497e",
+                    "surface-tint": "#0261a4",
+                    "outline-variant": "#c1c7d2",
+                    "secondary-fixed-dim": "#b7c8e0",
+                    "secondary-container": "#d3e4fd",
+                    "on-background": "#191c1d",
+                    "inverse-surface": "#2e3132",
+                    "inverse-primary": "#9fcaff",
+                    "on-tertiary-fixed-variant": "#614000",
+                    "tertiary-fixed-dim": "#ffba44",
+                    "surface-bg-dark": "#0D1E30",
+                    "surface-card-dark": "#162B40",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-container": "#e1ecff",
+                    "surface-dim": "#d9dadb",
+                    "executive-blue": "#1F6DB1",
+                    "on-surface-variant": "#414750",
+                    "on-surface": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d3e4fd",
+                    "tertiary-container": "#8f6100",
+                    "on-secondary-container": "#56667b",
+                    "primary-fixed": "#d2e4ff",
+                    "primary-container": "#1f6db1",
+                    "background": "#f8f9fa",
+                    "on-primary-fixed": "#001d36",
+                    "tertiary-fixed": "#ffddaf",
+                    "editorial-ink": "#0D1E30",
+                    "primary": "#005490",
+                    "primary-fixed-dim": "#9fcaff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "outline": "#717782",
+                    "accent-amber": "#F0A500",
+                    "on-tertiary-container": "#ffe8cb",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary": "#506074"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "section-gap": "80px",
+                    "gutter": "24px",
+                    "component-gap": "16px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Source Serif 4"],
+                    "nav-link": ["Hanken Grotesk"],
+                    "headline-md": ["Source Serif 4"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Source Serif 4"],
+                    "display-lg": ["Source Serif 4"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "nav-link": ["15px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .executive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] py-8 z-50 bg-surface border-r border-surface-border">
+<div class="px-8 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-editorial-ink">La Organización</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Comunidad Ejecutiva</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../home_portada_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-nav-link text-nav-link">Home</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../art_culo_anal_tico_premium/code.html">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-nav-link text-nav-link">Economía</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../panel_de_administraci_n_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="newspaper">newspaper</span>
+<span class="font-nav-link text-nav-link">Noticias</span>
+</a>
+<a class="flex items-center gap-component-gap bg-secondary-container text-executive-blue border-l-4 border-executive-blue px-8 py-3" href="../directorio_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-nav-link text-nav-link">Directorio CEO</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../agenda_de_eventos_ejecutivos/code.html">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-nav-link text-nav-link">Agenda</span>
+</a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../estudios_y_reportes_premium/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-nav-link text-nav-link">Estudios</span>
+</a>
+</nav>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../mi_cuenta_perfil_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-nav-link text-nav-link">Mi Cuenta</span>
+</a>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-[280px] min-h-screen">
+<!-- Top App Bar (Mobile & Search) -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-16 bg-surface border-b border-surface-border">
+<div class="flex items-center gap-4">
+<button class="lg:hidden p-2 text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden md:flex items-center bg-surface-container px-4 py-1.5 rounded-lg border border-surface-border w-64 lg:w-96">
+<span class="material-symbols-outlined text-outline text-[20px]" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-2 placeholder:text-on-surface-variant" placeholder="Buscar directivos..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-surface-border ml-2">
+<img alt="Foto de perfil del ejecutivo" class="w-full h-full object-cover" data-alt="A professional headshot of a mature executive male with a refined look, wearing a tailored charcoal suit and a crisp white shirt. The background is a blurred high-end corporate office with soft natural window light. The photography style is editorial, high-resolution, with a subtle warm tone reflecting a premium corporate environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLyRHNo1RoRY3WWJUWtP6b_BOuEE0KlesadSR2hm5BDuMdWuhz8Ruhx2rLBQRHNL2ceewciYC8Zr2belCKwKBDrlpSqPjit-BoUECd4EupkKm1CCC9k_mEys4JQwUixqk-Gt_g_E4vdjkhE_3iIu5cBnSVKNF5DdcKszW4efbMd0olIrqpXBB7j9OjuXqsnRUq578Zsiu6ENPw6oYy3UXo_oRI6NcUJ1uz4yYZOnHAKtj7JJ2yWpBaQMtQnic2j9IhrGW7hpIDUbs"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="px-gutter lg:px-margin-desktop py-12 max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="mb-10">
+<h2 class="font-headline-lg text-headline-lg text-editorial-ink mb-2">Directorio de la Comunidad</h2>
+<p class="text-on-surface-variant font-body-lg text-body-lg">Acceso exclusivo a la red curada de CEOs y Directivos de mayor impacto en Latinoamérica.</p>
+</div>
+<!-- Filters Bar -->
+<section class="bg-surface-container-low p-6 rounded-lg mb-10 border border-surface-border">
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 items-end">
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">País (LATAM)</label>
+<select class="w-full bg-surface border-surface-border rounded-lg text-body-md focus:border-executive-blue focus:ring-1 focus:ring-executive-blue h-11">
+<option>Todos los países</option>
+<option>México</option>
+<option>Chile</option>
+<option>Colombia</option>
+<option>Perú</option>
+<option>Argentina</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Empresa</label>
+<input class="w-full bg-surface border-surface-border rounded-lg text-body-md focus:border-executive-blue focus:ring-1 focus:ring-executive-blue h-11" placeholder="Ej. Multinacional S.A." type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Cargo</label>
+<select class="w-full bg-surface border-surface-border rounded-lg text-body-md focus:border-executive-blue focus:ring-1 focus:ring-executive-blue h-11">
+<option>Todos los cargos</option>
+<option>CEO / Director General</option>
+<option>CFO / Director Financiero</option>
+<option>COO / Director Operativo</option>
+<option>CMO / Director Marketing</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Sector</label>
+<select class="w-full bg-surface border-surface-border rounded-lg text-body-md focus:border-executive-blue focus:ring-1 focus:ring-executive-blue h-11">
+<option>Todos los sectores</option>
+<option>Finanzas</option>
+<option>Tecnología</option>
+<option>Retail</option>
+<option>Agroindustria</option>
+</select>
+</div>
+<button class="bg-editorial-ink text-on-primary-container h-11 rounded-lg px-6 font-nav-link text-nav-link hover:opacity-90 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Aplicar Filtros
+                    </button>
+</div>
+</section>
+<!-- Profile Grid -->
+<section class="executive-grid">
+<!-- Profile Card 1 -->
+<div class="bg-surface border border-surface-border p-6 hover:shadow-lg transition-shadow duration-300 relative group">
+<div class="absolute top-4 right-4">
+<span class="text-2xl" title="México">🇲🇽</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-executive-blue/10 p-1">
+<img alt="Executive Portrait" class="w-full h-full object-cover rounded-full" data-alt="A crisp, professional headshot of a senior Hispanic male executive in his 50s. He has a warm yet authoritative expression, short grey-flecked hair, and is wearing a premium navy blue blazer over a light blue shirt. The background is a minimalist architectural space with soft, clean daylight. Professional corporate photography style, high detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy4AUXH1XFIS_w2mcp1Slz2f3dOxxxoeDBcsIW_ZZTdzt5Xwranz3fzd0MolmCus2bWgpXAi93-wHJ7Ht6cJQ-iWxd--4_lZlzy7BOhUTQ50_OoigSTjGpG1mPW6BWzHqdSKh4xfz2_iDfDiQREUs6MdnCuK459PI0xUcQU-zL9NxzT6Z1IUzQWaj1G2ma-n1_SCi2lIARhpCcIjxwCp5mndr557OMJQ5f9ethCNPagEtBjk6E7jc2Tdj9XofkL3cGG9vqn6qfgn8"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-1">Alejandro Benavides</h3>
+<p class="font-nav-link text-nav-link text-executive-blue mb-1">CEO</p>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Integradora Avícola del Norte</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Agroindustria</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">M&amp;A</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Estrategia</span>
+</div>
+<div class="w-full grid grid-cols-2 gap-2">
+<button class="border border-executive-blue text-executive-blue py-2 rounded font-label-md text-label-md hover:bg-executive-blue hover:text-white transition-all">Ver Perfil</button>
+<button class="bg-executive-blue text-white py-2 rounded font-label-md text-label-md hover:bg-editorial-ink transition-all">Conectar</button>
+</div>
+</div>
+</div>
+<!-- Profile Card 2 -->
+<div class="bg-surface border border-surface-border p-6 hover:shadow-lg transition-shadow duration-300 relative group">
+<div class="absolute top-4 right-4">
+<span class="text-2xl" title="Chile">🇨🇱</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-executive-blue/10 p-1">
+<img alt="Executive Portrait" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a confident female executive in her late 40s. She has shoulder-length dark hair and is wearing a sophisticated cream-colored power suit. Her expression is welcoming and professional. The background is a clean, bright minimalist studio with high-key lighting. The overall aesthetic is sober, corporate, and premium." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxdpxwfg5xmfhGIwQjVqewewEKEI6hrsHKllCevgXdgKsAS8IkEZGvYkbJI5Q0inoz6vkFZF_KOx-zxRPJGIyzt5J5UwUzhUPhNrClF7HsMA2p1RrodES873_s2u7BBlZOpY49mbZZgPcPZLF358rDPXnYkXShBb-gYbhWZFoGhVVLlMh_fYZawIIYMfFxRigvHHJ-oskOIYjgxdgjN5Ozb_AXGFE6hwvA5WLw6RywwnOT5SSAz7cpAkqbWyprPRXRsDYcIoeoX88"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-1">Mariana Valenzuela</h3>
+<p class="font-nav-link text-nav-link text-executive-blue mb-1">Directora de Operaciones</p>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Logística Andina S.A.</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Logística</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Tech-Ops</span>
+</div>
+<div class="w-full grid grid-cols-2 gap-2">
+<button class="border border-executive-blue text-executive-blue py-2 rounded font-label-md text-label-md hover:bg-executive-blue hover:text-white transition-all">Ver Perfil</button>
+<button class="bg-executive-blue text-white py-2 rounded font-label-md text-label-md hover:bg-editorial-ink transition-all">Conectar</button>
+</div>
+</div>
+</div>
+<!-- Profile Card 3 -->
+<div class="bg-surface border border-surface-border p-6 hover:shadow-lg transition-shadow duration-300 relative group">
+<div class="absolute top-4 right-4">
+<span class="text-2xl" title="Colombia">🇨🇴</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-executive-blue/10 p-1">
+<img alt="Executive Portrait" class="w-full h-full object-cover rounded-full" data-alt="A high-quality editorial portrait of a young CEO male in a modern corporate setting. He is wearing a dark navy tailored suit without a tie, conveying a modern and approachable leadership style. The lighting is dramatic but soft, highlighting professional features. The background is a glass-walled conference room in Bogota with a slight bokeh effect." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Oq_w0O0Hkf2-Bz5fSwSEIuq7LE6hmNxNNPqNzUeWm_RHzOPDb-JVmpZGOIgezrkI0g1ue1reeHuZldU8_fraBIzsLdCiYdmXcg9ZyJ4Wp9tlwWbsT4-F4B1X18jjsIqzoF6JI2elG3bEeFKgj-5zd3OB8SV6smXVORsFWqduzOh0ZHCQIGW7W5aJCqcrZaJrk5O0btme4UKCuzw19i64EMgX953RffEJ87ZioHMldf6vkRU5dvymJ_5SG6F-zNfzPlRtrIoPYBY"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-1">Ricardo Montoya</h3>
+<p class="font-nav-link text-nav-link text-executive-blue mb-1">Founder &amp; CEO</p>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">FinTech Innova Group</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Fintech</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Inversión</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Scaling</span>
+</div>
+<div class="w-full grid grid-cols-2 gap-2">
+<button class="border border-executive-blue text-executive-blue py-2 rounded font-label-md text-label-md hover:bg-executive-blue hover:text-white transition-all">Ver Perfil</button>
+<button class="bg-executive-blue text-white py-2 rounded font-label-md text-label-md hover:bg-editorial-ink transition-all">Conectar</button>
+</div>
+</div>
+</div>
+<!-- Profile Card 4 -->
+<div class="bg-surface border border-surface-border p-6 hover:shadow-lg transition-shadow duration-300 relative group">
+<div class="absolute top-4 right-4">
+<span class="text-2xl" title="Perú">🇵🇪</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-executive-blue/10 p-1">
+<img alt="Executive Portrait" class="w-full h-full object-cover rounded-full" data-alt="A professional studio portrait of a woman in an executive role. She has a confident smile and is wearing a dark blazer over a white blouse. Her style is professional and elegant. The lighting is balanced and clean, typical of a high-end corporate directory. Minimalist white background to emphasize her presence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFCCLGhaJt4CNBsopwmvZpse1hAxoNPW-DgK0Z_8YEZDrS_CgMB-VQChSHKqlJnOP49yiQIv-Ly_3UqUHfMyateO7G4NBmLgt5JrhVHEysfVSb5PAtNCPCpvb5aRJsHGljgJK-vviRMCYtk01Lp7OaSaH3IdlgLQrYZqY_86gkh3GtEUBxUsY-AN-gRix5t5qGb2ebzd9DbOq8fqsYXrXOAFu6ev_0rZnBbMzGu__Gu3k93XG4iRtin9Wzd3c9aR86AlGLqDRpX-o"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-1">Lucía Pardo</h3>
+<p class="font-nav-link text-nav-link text-executive-blue mb-1">CFO</p>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Banco Continental S.A.</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Banca</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Risk Management</span>
+</div>
+<div class="w-full grid grid-cols-2 gap-2">
+<button class="border border-executive-blue text-executive-blue py-2 rounded font-label-md text-label-md hover:bg-executive-blue hover:text-white transition-all">Ver Perfil</button>
+<button class="bg-executive-blue text-white py-2 rounded font-label-md text-label-md hover:bg-editorial-ink transition-all">Conectar</button>
+</div>
+</div>
+</div>
+<!-- Profile Card 5 -->
+<div class="bg-surface border border-surface-border p-6 hover:shadow-lg transition-shadow duration-300 relative group">
+<div class="absolute top-4 right-4">
+<span class="text-2xl" title="Argentina">🇦🇷</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-executive-blue/10 p-1">
+<img alt="Executive Portrait" class="w-full h-full object-cover rounded-full" data-alt="A close-up professional headshot of a senior executive male with a calm, intellectual look. He wears rimless glasses and a premium charcoal wool sweater over a white shirt, suggesting a creative or tech leadership role. Soft studio lighting with a neutral gray background. High-end editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvJDqDMGSVhbYDDPuUek9Y3Q4t06958ACrF5BCB5ik4cNau4BHiW6pcInNyfYM7UQgPtuZXbISqsJux9XlPbzXSk_H4NYgAs3yoEiUvP8Yspdyw6hppA3sSyFxiqm1BZpHDweDE9aGJ3MJFXU8iXRgSfh1jXuJOjb29DLNUzwyddx5CUj7uijwIsIjWOPZwt16sJ0hR3J2RAkH7kF5MIgKmiyBKb7g3PoS5LE6dv4udsJtOX8H4m50Qx5ve7ZIcM8mv8t7dXcsWY4"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-1">Gustavo Ferrari</h3>
+<p class="font-nav-link text-nav-link text-executive-blue mb-1">VP Global Strategy</p>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Retail South Corp.</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Retail</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Global Expansion</span>
+</div>
+<div class="w-full grid grid-cols-2 gap-2">
+<button class="border border-executive-blue text-executive-blue py-2 rounded font-label-md text-label-md hover:bg-executive-blue hover:text-white transition-all">Ver Perfil</button>
+<button class="bg-executive-blue text-white py-2 rounded font-label-md text-label-md hover:bg-editorial-ink transition-all">Conectar</button>
+</div>
+</div>
+</div>
+<!-- Profile Card 6 -->
+<div class="bg-surface border border-surface-border p-6 hover:shadow-lg transition-shadow duration-300 relative group">
+<div class="absolute top-4 right-4">
+<span class="text-2xl" title="Brasil">🇧🇷</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full overflow-hidden mb-4 border-2 border-executive-blue/10 p-1">
+<img alt="Executive Portrait" class="w-full h-full object-cover rounded-full" data-alt="A portrait of a Brazilian female executive in her 40s with a modern, professional style. She is wearing a structured teal blazer and has a confident, bright expression. The lighting is natural and crisp, highlighting her features in a professional office environment in São Paulo. Elegant and corporate-focused aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxCiFsKvJ2ypm_jYUKF52bSp4Aicdsm7JkcrT8kAyJzO9a95Qnns620mCJRG6ujnQzURFz7jU4qRs8IFupyhpntYkfwyTsxJPlQ8DMWBCOSimndaU7vqRY7P_iR3KjS3U6EH6REP_zxqpJNT8wFzoW3KvzQBrSmQlmL1Pi1_BjlpYHn2K5AJCczdk8y2ZvuAEjt4FuHFQkvt4OCdFV_PMC6HFSUXKfEQKcjXcPdFberaWIeTJogi4ySl_i6VB3pQekDymvvtS5ZbY"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink mb-1">Beatriz Santos</h3>
+<p class="font-nav-link text-nav-link text-executive-blue mb-1">Regional Director</p>
+<p class="font-label-md text-label-md text-on-surface-variant mb-4">Pharma LATAM</p>
+<div class="flex flex-wrap justify-center gap-2 mb-6">
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Farma</span>
+<span class="px-2 py-1 bg-surface-container text-on-surface-variant font-label-md text-[12px] rounded uppercase tracking-tighter">Dirección</span>
+</div>
+<div class="w-full grid grid-cols-2 gap-2">
+<button class="border border-executive-blue text-executive-blue py-2 rounded font-label-md text-label-md hover:bg-executive-blue hover:text-white transition-all">Ver Perfil</button>
+<button class="bg-executive-blue text-white py-2 rounded font-label-md text-label-md hover:bg-editorial-ink transition-all">Conectar</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Pagination -->
+<nav class="mt-section-gap flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center border border-surface-border text-on-surface-variant hover:border-executive-blue hover:text-executive-blue transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center bg-executive-blue text-white font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center border border-surface-border text-on-surface-variant hover:border-executive-blue hover:text-executive-blue font-label-md transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center border border-surface-border text-on-surface-variant hover:border-executive-blue hover:text-executive-blue font-label-md transition-all">3</button>
+<span class="px-2 text-outline-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center border border-surface-border text-on-surface-variant hover:border-executive-blue hover:text-executive-blue font-label-md transition-all">12</button>
+<button class="w-10 h-10 flex items-center justify-center border border-surface-border text-on-surface-variant hover:border-executive-blue hover:text-executive-blue transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop mt-section-gap flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-low border-t border-surface-border">
+<div class="text-left">
+<h4 class="font-headline-md text-headline-md font-bold text-editorial-ink mb-2">La Organización</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 La Organización. Todos los derechos reservados.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue transition-all" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue transition-all" href="#">Términos de Uso</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue transition-all" href="#">Contacto</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue transition-all" href="#">LinkedIn</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue transition-all" href="#">Idioma</a>
+</div>
+</footer>
+</main>
+<script>
+        // Simple micro-interaction for active states or feedback
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'scale(0.98)';
+            });
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>

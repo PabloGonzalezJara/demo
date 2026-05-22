@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Source+Serif+4:wght@600;700&amp;family=Hanken+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-border": "#E2E8F0",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#0b1c2e",
+                    "on-tertiary-fixed": "#281800",
+                    "on-secondary-fixed-variant": "#38485c",
+                    "tertiary": "#704b00",
+                    "surface-bright": "#f8f9fa",
+                    "on-primary-fixed-variant": "#00497e",
+                    "surface-tint": "#0261a4",
+                    "outline-variant": "#c1c7d2",
+                    "secondary-fixed-dim": "#b7c8e0",
+                    "secondary-container": "#d3e4fd",
+                    "on-background": "#191c1d",
+                    "inverse-surface": "#2e3132",
+                    "inverse-primary": "#9fcaff",
+                    "on-tertiary-fixed-variant": "#614000",
+                    "tertiary-fixed-dim": "#ffba44",
+                    "surface-bg-dark": "#0D1E30",
+                    "surface-card-dark": "#162B40",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-primary-container": "#e1ecff",
+                    "surface-dim": "#d9dadb",
+                    "executive-blue": "#1F6DB1",
+                    "on-surface-variant": "#414750",
+                    "on-surface": "#191c1d",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary-fixed": "#d3e4fd",
+                    "tertiary-container": "#8f6100",
+                    "on-secondary-container": "#56667b",
+                    "primary-fixed": "#d2e4ff",
+                    "primary-container": "#1f6db1",
+                    "background": "#f8f9fa",
+                    "on-primary-fixed": "#001d36",
+                    "tertiary-fixed": "#ffddaf",
+                    "editorial-ink": "#0D1E30",
+                    "primary": "#005490",
+                    "primary-fixed-dim": "#9fcaff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "outline": "#717782",
+                    "accent-amber": "#F0A500",
+                    "on-tertiary-container": "#ffe8cb",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary": "#506074"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "container-max": "1280px",
+                    "section-gap": "80px",
+                    "gutter": "24px",
+                    "component-gap": "16px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Source Serif 4"],
+                    "nav-link": ["Hanken Grotesk"],
+                    "headline-md": ["Source Serif 4"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Source Serif 4"],
+                    "display-lg": ["Source Serif 4"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "nav-link": ["15px", {"lineHeight": "24px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 2px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-[280px] py-8 z-50 bg-surface border-r border-surface-border">
+<div class="px-8 mb-10">
+<h1 class="font-headline-md text-headline-md font-bold text-editorial-ink dark:text-surface-bright mb-1">La Organización</h1>
+<p class="font-label-md text-label-md text-on-surface-variant tracking-wider">Comunidad Ejecutiva</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-component-gap bg-secondary-container text-executive-blue border-l-4 border-executive-blue px-8 py-3" href="../home_portada_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-nav-link text-nav-link">Home</span>
+            </a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../art_culo_anal_tico_premium/code.html">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-nav-link text-nav-link">Economía</span>
+            </a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../panel_de_administraci_n_editorial/code.html">
+<span class="material-symbols-outlined" data-icon="newspaper">newspaper</span>
+<span class="font-nav-link text-nav-link">Noticias</span>
+            </a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../directorio_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-nav-link text-nav-link">Directorio CEO</span>
+            </a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../agenda_de_eventos_ejecutivos/code.html">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="font-nav-link text-nav-link">Agenda</span>
+            </a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../estudios_y_reportes_premium/code.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-nav-link text-nav-link">Estudios</span>
+            </a>
+<a class="flex items-center gap-component-gap text-on-surface-variant px-8 py-3 hover:bg-surface-container transition-all" href="../mi_cuenta_perfil_ejecutivo/code.html">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-nav-link text-nav-link">Mi Cuenta</span>
+            </a>
+</nav>
+</aside>
+<main class="lg:ml-[280px] min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-16 bg-surface dark:bg-editorial-ink border-b border-surface-border dark:border-on-surface-variant">
+<div class="flex items-center gap-6">
+<button class="lg:hidden text-editorial-ink">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<div class="relative hidden md:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none h-10 pl-10 pr-4 w-64 text-label-md rounded focus:ring-1 focus:ring-executive-blue" placeholder="Buscar reportes, ejecutivos..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-executive-blue transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-surface-border ml-2">
+<img alt="Foto de perfil del ejecutivo" data-alt="A professional close-up portrait of a senior Latin American executive with a confident expression, wearing a tailored navy blue suit. The lighting is soft and corporate, set against a clean, minimalist office background with neutral grey tones. The overall aesthetic is premium, sharp, and authoritative, reflecting a high-level leadership profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV5W979g6WVbceycyVf98bjyXXckULdY-UyL5BP6z9uLP_qntcIDKSWFac2R6LiPyh32E_gDOru-N0m9u-IGTP8h_bCguTLew2KfCZEv5vzROmNcA6SLiM2JbI-XbQcjyhUQCNwgQoKFJxRiWDkgaoSw4b4ZK_SqEYbWeyi0sDZqBXY4RNutTicB2rsNBpQxrrhSSByzMrQHBPc-TZLG-fgbzVPEqI-SQT0Tu8f6P9cItpyGGVk5ymRrEpl_gVYAqSsxkxaUN8OFA"/>
+</div>
+</div>
+</header>
+<!-- Ticker: Noticias de Última Hora -->
+<section class="bg-editorial-ink text-white py-3 overflow-hidden whitespace-nowrap border-b border-white/10">
+<div class="flex items-center animate-[marquee_30s_linear_infinite]">
+<span class="px-8 font-label-md flex items-center gap-2">
+<span class="w-2 h-2 bg-accent-amber rounded-full"></span>
+                    MERCADOS: PRECIO DEL HUEVO EN MÉXICO SUBE 12% POR DEMANDA ESTACIONAL
+                </span>
+<span class="px-8 font-label-md flex items-center gap-2">
+<span class="w-2 h-2 bg-accent-amber rounded-full"></span>
+                    AVICULTURA: BRASIL LIDERA EXPORTACIONES DE POLLO A CHINA EN Q1
+                </span>
+<span class="px-8 font-label-md flex items-center gap-2">
+<span class="w-2 h-2 bg-accent-amber rounded-full"></span>
+                    LOGÍSTICA: NUEVOS PROTOCOLOS BIOSANITARIOS EN PUERTOS DE PANAMÁ
+                </span>
+<span class="px-8 font-label-md flex items-center gap-2">
+<span class="w-2 h-2 bg-accent-amber rounded-full"></span>
+                    INVERSIÓN: COLOMBIA ANUNCIA SUBSIDIOS PARA MODERNIZACIÓN DE GRANJAS
+                </span>
+</div>
+</section>
+<!-- Main Content Canvas -->
+<div class="max-w-[1280px] mx-auto px-6 lg:px-12 py-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Editorial Area -->
+<div class="lg:col-span-8 space-y-10">
+<!-- Article Principal Destacado -->
+<article class="group cursor-pointer">
+<div class="relative aspect-video overflow-hidden mb-6 bg-surface-container">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-resolution wide shot of a modern, automated poultry production facility in Latin America. The lighting is bright and clinical with cool blue and sterile white tones. Advanced machinery and stainless steel surfaces dominate the foreground, emphasizing technological precision and industrial scale. The mood is efficient, professional, and forward-looking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCISWQP42XcXdFLuk1W0_oWxWRX7QAq2vPKO1W_qwgTJD9016NsQSkz12JgnQsvNRp43im9V7Y5A-fSAEpdlLgkMqkEg0nMPpaZZKfYE17vU8P6SIrxlQ6wNm0RK8S2sBERf0JGDb_TDfvq0jGVby_HPTtmu5CBwHxpupSIX-Nf-sQodby2n739XIwtVBf4XN-Joja5piIoG5hso1gqgs1ahv6OIfXKE79ZYKBYb3geEJTt9nlN6aLAIC9PPugMHROr1WfNm2SUuu0"/>
+<div class="absolute top-4 left-4 bg-executive-blue text-white px-3 py-1 font-label-md text-xs uppercase tracking-widest">Análisis Premium</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 font-label-md text-on-surface-variant text-xs">
+<span>ECONOMÍA AVÍCOLA</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span>8 MIN DE LECTURA</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg lg:text-display-lg text-editorial-ink group-hover:text-executive-blue transition-colors">La Gran Transformación: Cómo el Sector Avícola Redefine la Seguridad Alimentaria en LATAM</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                                Un análisis exhaustivo sobre la integración vertical y la adopción de IA en las principales plantas de procesamiento de la región, permitiendo una reducción de costos del 15% frente a la inflación global de insumos.
+                            </p>
+</div>
+</article>
+<hr class="border-surface-border"/>
+<!-- Grid de Artículos Secundarios -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Card 1 -->
+<div class="group cursor-pointer space-y-4">
+<div class="aspect-[16/9] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, professional workspace showing an iPad displaying economic charts and a cup of black coffee on a sleek wooden desk. The lighting is warm and morning-like, filtering through a large office window. The color palette is composed of natural woods, soft greys, and business blue accents, creating an atmosphere of intellectual rigor and executive focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb_-QXMikhsNOz7cJHRWGCbTMulfb4hHHvpjgXPqOIIVslHVYjz13ec-L2hsmSX91bpkTM5aG5G7SUlPIdKUyOnQ-jIol8Tl_x3zsfDCVga6pm-kBDuGEXJR4yiZuJG92uV_oeZNXrsbsJksn2mQz13I9c1QtfkWvGIEKvpok_oXNZfdimQBYBlHnfZ07eUmqY1FxNOb2gMKHVVXwdqoSwlgEThzu15_DKhd3PzUp_XxEaeazkeuJ3BVIsQPqgMjc2AsWQZl9VOzM"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink leading-tight group-hover:text-executive-blue transition-colors">Estrategias de Cobertura: Protegiendo el Margen ante la Volatilidad del Maíz</h3>
+<p class="font-label-md text-on-surface-variant line-clamp-2">Directivos financieros explican cómo el uso de derivados está salvando la rentabilidad en el Cono Sur.</p>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer space-y-4">
+<div class="aspect-[16/9] overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A group of diverse professionals in a high-tech meeting room, collaborating over a digital whiteboard showing agricultural data. The aesthetic is modern-corporate with glass walls, soft recessed lighting, and a palette of professional blues and crisp whites. The scene conveys innovation, teamwork, and high-level decision-making in a technology-driven environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdHuwbD1Kltg2K078wGr4TWA3teP5HX0RogSbbWCrdHJf3WX5I2OaVD4d7Flwz3kxnchiRAJ61XynmPQK0XWJn0Pnxto53gTKcF9cyljyZLjUsF-6y6ua38ESj1boeCYWu9uuPfcwPeDFa9zar9C31BQiIrtLK8FID8Hf6ijuMY9RFdsqWD4d5RroSYtfOthnO8TfdRZadyAD9Jo2G7RsYd1QzsTI70HXdbWiDFs_9k5LX-DZzpd-1aQuW_rZzuS1BX0jfwIBjl8U"/>
+</div>
+<h3 class="font-headline-md text-headline-md text-editorial-ink leading-tight group-hover:text-executive-blue transition-colors">Caso de Éxito: El Modelo de Trazabilidad Total en Granjas Brasileñas</h3>
+<p class="font-label-md text-on-surface-variant line-clamp-2">Blockchain y sensores IoT permiten a los exportadores cumplir con las nuevas normativas de la UE.</p>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Tendencias y Newsletter -->
+<aside class="lg:col-span-4 space-y-10">
+<!-- Tendencias del Mercado -->
+<div class="bg-surface-container-low p-6 border border-surface-border">
+<h4 class="font-label-md text-label-md text-editorial-ink border-b border-surface-border pb-4 mb-4 flex items-center justify-between uppercase tracking-widest">
+                            Mercados Hoy
+                            <span class="material-symbols-outlined text-sm" data-icon="show_chart">show_chart</span>
+</h4>
+<ul class="space-y-6">
+<li class="flex justify-between items-center">
+<div>
+<p class="font-nav-link font-bold text-editorial-ink">Huevo (Granel MX)</p>
+<p class="text-xs text-on-surface-variant">Precio por Tonelada</p>
+</div>
+<div class="text-right">
+<p class="font-nav-link text-error font-bold">+12.4%</p>
+<p class="text-xs text-on-surface-variant">$34.50 MXN</p>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div>
+<p class="font-nav-link font-bold text-editorial-ink">Maíz Amarillo (CME)</p>
+<p class="text-xs text-on-surface-variant">Contratos Futuros</p>
+</div>
+<div class="text-right">
+<p class="font-nav-link text-primary font-bold">-2.1%</p>
+<p class="text-xs text-on-surface-variant">$4.23 USD</p>
+</div>
+</li>
+<li class="flex justify-between items-center">
+<div>
+<p class="font-nav-link font-bold text-editorial-ink">Pollo Vivo (BR)</p>
+<p class="text-xs text-on-surface-variant">Referencia Mercado Int.</p>
+</div>
+<div class="text-right">
+<p class="font-nav-link text-editorial-ink font-bold">STB</p>
+<p class="text-xs text-on-surface-variant">R$ 4.80</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Próximos Eventos -->
+<div class="space-y-6">
+<h4 class="font-label-md text-label-md text-editorial-ink uppercase tracking-widest">Agenda VIP</h4>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 hover:bg-white transition-colors border border-transparent hover:border-surface-border group">
+<div class="flex flex-col items-center justify-center bg-executive-blue/10 text-executive-blue w-12 h-14 rounded">
+<span class="text-xs font-bold">MAY</span>
+<span class="text-xl font-bold">14</span>
+</div>
+<div>
+<p class="font-nav-link font-bold text-editorial-ink group-hover:text-executive-blue">Cumbre Avícola LATAM 2024</p>
+<p class="text-xs text-on-surface-variant">Panamá City • Formato Híbrido</p>
+</div>
+</div>
+<div class="flex gap-4 p-4 hover:bg-white transition-colors border border-transparent hover:border-surface-border group">
+<div class="flex flex-col items-center justify-center bg-executive-blue/10 text-executive-blue w-12 h-14 rounded">
+<span class="text-xs font-bold">MAY</span>
+<span class="text-xl font-bold">22</span>
+</div>
+<div>
+<p class="font-nav-link font-bold text-editorial-ink group-hover:text-executive-blue">Webinar: Bio-seguridad 4.0</p>
+<p class="text-xs text-on-surface-variant">Exclusivo Miembros Directorio</p>
+</div>
+</div>
+</div>
+<button class="w-full border border-executive-blue text-executive-blue py-3 font-label-md hover:bg-executive-blue hover:text-white transition-all duration-300">
+                            Ver Agenda Completa
+                        </button>
+</div>
+<!-- Módulo Newsletter -->
+<div class="bg-editorial-ink text-white p-8 relative overflow-hidden">
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[120px]" data-icon="mail">mail</span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-2">Briefing Matutino</h4>
+<p class="font-label-md text-on-primary-container/70 mb-6 text-sm">Los 5 puntos clave que todo directivo del sector debe conocer antes de la apertura de mercados.</p>
+<form class="space-y-3 relative z-10" onsubmit="event.preventDefault(); alert('Suscripción exitosa');">
+<input class="w-full bg-white/10 border-white/20 text-white placeholder-white/40 focus:ring-accent-amber h-12 px-4 rounded" placeholder="ejecutivo@empresa.com" type="email"/>
+<button class="w-full bg-accent-amber text-editorial-ink font-bold py-3 hover:bg-white transition-colors">
+                                SUSCRIBIRME
+                            </button>
+</form>
+</div>
+</aside></div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-desktop mt-section-gap flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-low dark:bg-editorial-ink border-t border-surface-border dark:border-on-surface-variant">
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-md text-headline-md font-bold text-editorial-ink dark:text-surface-bright">La Organización</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">© 2024 La Organización. Todos los derechos reservados.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Privacidad</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Términos de Uso</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Contacto</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">LinkedIn</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-executive-blue underline transition-all" href="#">Idioma</a>
+</div>
+</footer>
+</main>
+<style>
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+<script>
+        // Micro-interactions and atmospheric effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Header scroll effect
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('shadow-sm');
+                } else {
+                    header.classList.remove('shadow-sm');
+                }
+            });
+
+            // Card hover shadow effect
+            const cards = document.querySelectorAll('article, .secondary-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                    card.style.transition = 'transform 0.3s ease';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body></html>
